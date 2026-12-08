@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation — Danceability &amp; Energy vs. Popularity</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <style>
+    .docs-container {
+      max-width: 920px;
+      margin: 1.5rem auto 3rem;
+      padding: 0 1.5rem;
+    }
+    .doc-section {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 1.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .doc-section h2 {
+      margin-top: 0;
+      font-size: 1.25rem;
+    }
+    .media-placeholder {
+      width: 100%;
+      max-width: 720px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      margin: 0.75rem 0;
+      display: block;
+    }
+    .video-wrapper {
+      position: relative;
+      padding-bottom: 56.25%;
+      height: 0;
+      overflow: hidden;
+      border-radius: 8px;
+      margin-top: 0.75rem;
+    }
+    .video-wrapper iframe {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <h1>Project Documentation</h1>
+      <p class="subtitle">Design process, rationale, data findings, and video walkthrough</p>
+    </div>
+    <nav>
+      <a href="index.html" class="nav-link">← Back to Interactive Visualization</a>
+    </nav>
+  </header>
+
+  <main class="docs-container">
+    <section class="doc-section">
+      <h2>1. Research Question &amp; Dataset</h2>
+      <p>
+        <strong>Question:</strong> How do danceability and energy relate to track popularity across
+        different <code>track_genre</code> categories?
+      </p>
+      <p>
+        Using <code>tracks.csv</code> (114,000 tracks across 114 genres), <code>js/main.js</code>
+        loads the dataset with <code>d3.csv()</code>, converts <code>popularity</code>,
+        <code>danceability</code>, and <code>energy</code> into numbers, filters out invalid or missing
+        values, narrows the view to eight genres (<code>pop</code>, <code>pop-film</code>,
+        <code>k-pop</code>, <code>chill</code>, <code>rock</code>, <code>hip-hop</code>,
+        <code>edm</code>, and <code>acoustic</code>), and samples up to 150 tracks per genre so the
+        visualization stays fast and responsive in Google Chrome.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>2. Design Process &amp; Sketches</h2>
+      <p>
+        I started with pencil-and-paper sketches comparing a single scatterplot against a
+        side-by-side layout pairing a track-level scatterplot with a genre-level bar chart and top
+        filter controls. Early testing showed that viewing all 114 genres at once caused visual
+        clutter and slow rendering, which led me to narrow the focus to eight genres and add
+        interactive filtering by X-axis feature, genre, and minimum popularity.
+      </p>
+      <img
+        src="assets/sketch1.jpg"
+        alt="Initial pencil sketch of dashboard layout"
+        class="media-placeholder"
+      />
+    </section>
+
+    <section class="doc-section">
+      <h2>3. Design Rationale</h2>
+      <p>
+        I paired a <strong>scatterplot</strong> with a <strong>bar chart</strong> so viewers can
+        inspect individual track distributions and outliers on the left while comparing average
+        popularity across genres on the right. Color encodes <code>track_genre</code> consistently
+        across both views using <code>d3.schemeTableau10</code>, while hover tooltips reveal track
+        and artist details, and dropdown, slider, and bar-click controls let users isolate specific
+        genres or popularity thresholds.
+      </p>
+    </section>
+
+    <section class="doc-section">
+      <h2>4. Insights &amp; Supporting Evidence</h2>
+      <p>
+        Across the eight featured genres, neither <code>danceability</code> (overall correlation
+        <code>r = 0.03</code>) nor <code>energy</code> (overall correlation
+        <code>r = -0.10</code>) has a strong linear relationship with popularity on its own—high
+        energy or danceability does not guarantee high popularity. Instead, genre context matters:
+        <code>pop-film</code> (mean popularity <code>59.3</code>), <code>k-pop</code>
+        (<code>56.9</code>), and <code>chill</code> (<code>53.7</code>) average higher than
+        <code>rock</code> (<code>19.0</code>) and <code>edm</code> (<code>35.0</code>), partly because
+        <code>rock</code> and <code>edm</code> include many zero-popularity tracks in the dataset.
+        Raising the minimum popularity slider isolates active tracks and makes genre differences easier
+        to compare.
+      </p>
+      <img
+        src="assets/sketch2.jpg"
+        alt="Screenshot of visualization showing genre comparison"
+        class="media-placeholder"
+      />
+    </section>
+
+    <section class="doc-section">
+      <h2>5. Video Walkthrough (2–4 Minutes)</h2>
+      <p>
+        Narrated screen-capture demonstrating the live visualization controls, interactions, and
+        key insights.
+      </p>
+      <div class="video-wrapper">
+        <iframe
+          src="https://www.youtube.com/embed/eMbjxJqFuEk"
+          title="N328 Final Project Walkthrough"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen
+        ></iframe>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

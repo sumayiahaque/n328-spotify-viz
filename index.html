@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Spotify Tracks: Danceability, Energy & Popularity by Genre</title>
+  <link rel="stylesheet" href="css/styles.css" />
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+</head>
+<body>
+  <header class="page-header">
+    <div>
+      <h1 id="header">How do danceability and energy relate to track popularity across different track_genre categories?</h1>
+      <h1>Danceability &amp; Energy vs. Track Popularity</h1>
+      <p class="subtitle">Exploring how audio features relate to popularity across <code>track_genre</code> categories</p>
+    </div>
+    <nav>
+      <a href="docs.html" class="nav-link">View Design &amp; Findings Docs →</a>
+    </nav>
+  </header>
+
+  <section class="controls">
+    <div class="control-group">
+      <label for="metric-select">X-Axis Audio Feature:</label>
+      <select id="metric-select">
+        <option value="danceability" selected>Danceability (0–1)</option>
+        <option value="energy">Energy (0–1)</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="genre-select">Filter Genre:</label>
+      <select id="genre-select">
+        <option value="ALL" selected>Selected Genres Overview</option>
+      </select>
+    </div>
+
+    <div class="control-group">
+      <label for="pop-range">Min Popularity: <span id="pop-value">0</span></label>
+      <input id="pop-range" type="range" min="0" max="90" step="5" value="0" />
+    </div>
+  </section>
+
+  <main class="charts-grid">
+    <div class="chart-card">
+      <h2>Audio Feature vs. Popularity (Scatterplot)</h2>
+      <div id="scatter-chart"></div>
+    </div>
+
+    <div class="chart-card">
+      <h2>Average Popularity by Genre (Bar Chart)</h2>
+      <div id="bar-chart"></div>
+    </div>
+  </main>
+
+  <div id="tooltip" class="tooltip" hidden></div>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
